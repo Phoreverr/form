@@ -1,5 +1,6 @@
 import { useState } from "react";
 import "./App.css";
+import emailjs from "emailjs-com";
 
 function App() {
   const [formData, setFormData] = useState({
@@ -26,7 +27,23 @@ function App() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    console.log(formData);
+    console.log("Form Data Submitted:", formData);
+
+    // EmailJS configuration
+    const serviceID = "your_service_id"; // Replace with your EmailJS Service ID
+    const templateID = "your_template_id"; // Replace with your EmailJS Template ID
+    const publicKey = "your_public_key"; // Replace with your EmailJS Public Key
+
+    emailjs
+      .send(serviceID, templateID, formData, publicKey)
+      .then((response) => {
+        console.log("SUCCESS!", response.status, response.text);
+        alert("Email sent successfully!");
+      })
+      .catch((err) => {
+        console.error("FAILED...", err);
+        alert("Failed to send email. Please try again.");
+      });
   };
 
   return (
@@ -42,8 +59,8 @@ function App() {
                 name="firstName"
                 onChange={handleChange}
                 value={formData.firstName}
+                placeholder="First Name"
               />
-              <div className="sub-label">First Name</div>
             </div>
             <div style={{ width: "50%" }}>
               <input
@@ -51,8 +68,8 @@ function App() {
                 name="lastName"
                 onChange={handleChange}
                 value={formData.lastName}
+                placeholder="Last Name"
               />
-              <div className="sub-label">Last Name</div>
             </div>
           </div>
         </div>
