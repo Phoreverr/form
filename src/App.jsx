@@ -33,65 +33,63 @@ function App() {
   };
 
   const handleSubmit = async (e) => {
-  //   e.preventDefault();
-  //   setLoading(true);
-  //   // 1. Prepare the consolidated message string
-  //   const consolidatedMessage = `
-  //   Phone: ${formData.phone}
-  //   Address: ${formData.street}, ${formData.city}, ${formData.state} ${formData.zip}
-  //   Email: ${formData.email},
-  //   Instagram: ${formData.instagram}
-  //   TikTok: ${formData.tiktok}
-  //   Payment Method: ${formData.payment}
-  //   Agreement: ${formData.agreement}
-  //   Bank: ${formData.bank}
-  // `;
+    e.preventDefault();
+    setLoading(true);
+    // 1. Prepare the consolidated message string
+    const consolidatedMessage = `
+    Phone: ${formData.phone}
+    Address: ${formData.street}, ${formData.city}, ${formData.state} ${formData.zip}
+    Email: ${formData.email},
+    Instagram: ${formData.instagram}
+    TikTok: ${formData.tiktok}
+    Payment Method: ${formData.payment}
+    Agreement: ${formData.agreement}
+    Bank: ${formData.bank}
+  `;
 
-  //   // 2. Prepare the template parameters to match your EmailJS template keys
-  //   const templateParams = {
-  //     name: `${formData.firstName} ${formData.lastName}`,
-  //     time: new Date().toLocaleString(), // Generates a readable timestamp
-  //     message: consolidatedMessage,
-  //   };
-  //   emailjs
-  //     .send(
-  //       "service_1tcr8vb", // Replace with your EmailJS service ID
-  //       "template_msmaeov", // Replace with your EmailJS template ID
-  //       templateParams,
-  //       "KUwVJtqidj73xojVd", // Replace with your EmailJS public key
-  //     )
-  //     .then(
-  //       () => {
-  //         toast.success("Form submitted", {
-  //           position: "top-center",
-  //         });
-  //         setFormData({
-  //           firstName: "",
-  //           lastName: "",
-  //           email: "",
-  //           phone: "",
-  //           street: "",
-  //           street2: "",
-  //           city: "",
-  //           state: "",
-  //           zip: "",
-  //           instagram: "",
-  //           tiktok: "",
-  //           payment: "",
-  //           agreement: "",
-  //           bank: "",
-  //         });
-  //         setLoading(false);
-  //       },
-  //       () => {
-  //         toast.error("Failed to send email. Please try again.", {
-  //           position: "top-center",
-  //         });
-  //         setLoading(false);
-  //       },
-  //     );
-
-  console.log("Form submitted with data:", formData);
+    // 2. Prepare the template parameters to match your EmailJS template keys
+    const templateParams = {
+      name: `${formData.firstName} ${formData.lastName}`,
+      time: new Date().toLocaleString(), // Generates a readable timestamp
+      message: consolidatedMessage,
+    };
+    emailjs
+      .send(
+        "service_1tcr8vb", // Replace with your EmailJS service ID
+        "template_msmaeov", // Replace with your EmailJS template ID
+        templateParams,
+        "KUwVJtqidj73xojVd", // Replace with your EmailJS public key
+      )
+      .then(
+        () => {
+          toast.success("Form submitted", {
+            position: "top-center",
+          });
+          setFormData({
+            firstName: "",
+            lastName: "",
+            email: "",
+            phone: "",
+            street: "",
+            street2: "",
+            city: "",
+            state: "",
+            zip: "",
+            instagram: "",
+            tiktok: "",
+            payment: "",
+            agreement: "",
+            bank: "",
+          });
+          setLoading(false);
+        },
+        () => {
+          toast.error("Failed to send email. Please try again.", {
+            position: "top-center",
+          });
+          setLoading(false);
+        },
+      );
   };
 
   return (
