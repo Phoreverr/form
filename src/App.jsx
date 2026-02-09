@@ -22,6 +22,8 @@ function App() {
     bank: "",
   });
 
+  const [loading, setLoading] = useState(false);
+
   const formRef = useRef();
 
   const handleChange = (e) => {
@@ -31,7 +33,7 @@ function App() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
+    setLoading(true);
     // 1. Prepare the consolidated message string
     const consolidatedMessage = `
     Phone: ${formData.phone}
@@ -62,7 +64,6 @@ function App() {
           toast.success("Form submitted", {
             position: "top-center",
           });
-          // Reset forms
           setFormData({
             firstName: "",
             lastName: "",
@@ -79,11 +80,13 @@ function App() {
             agreement: "",
             bank: "",
           });
+          setLoading(false);
         },
         () => {
           toast.error("Failed to send email. Please try again.", {
             position: "top-center",
           });
+          setLoading(false);
         },
       );
   };
@@ -270,10 +273,26 @@ function App() {
         </div>
 
         <div className="submit-container">
-          <button type="submit" className="submit-btn" onClick={handleSubmit}>
-            Submit
+          <button type="submit" className="submit-btn" onClick={handleSubmit} disabled={loading}>
+            {loading ? (
+              <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                <span className="loader" style={{
+                  width: 18,
+                  height: 18,
+                  border: '3px solid #fff',
+                  borderTop: '3px solid #888',
+                  borderRadius: '50%',
+                  display: 'inline-block',
+                  animation: 'spin 1s linear infinite',
+                }} />
+                Sending...
+              </span>
+            ) : (
+              'Submit'
+            )}
           </button>
         </div>
+
       </form>
     </div>
   );
