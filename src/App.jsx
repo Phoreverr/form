@@ -1,6 +1,8 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
+import emailjs from "@emailjs/browser";
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 import "./App.css";
-import emailjs from "emailjs-com";
 
 function App() {
   const [formData, setFormData] = useState({
@@ -20,35 +22,76 @@ function App() {
     bank: "",
   });
 
+  const formRef = useRef();
+
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log("Form Data Submitted:", formData);
 
-    // EmailJS configuration
-    const serviceID = "your_service_id"; // Replace with your EmailJS Service ID
-    const templateID = "your_template_id"; // Replace with your EmailJS Template ID
-    const publicKey = "your_public_key"; // Replace with your EmailJS Public Key
+    // 1. Prepare the consolidated message string
+    const consolidatedMessage = `
+    Phone: ${formData.phone}
+    Address: ${formData.street}, ${formData.city}, ${formData.state} ${formData.zip}
+    Email: ${formData.email},
+    Instagram: ${formData.instagram}
+    TikTok: ${formData.tiktok}
+    Payment Method: ${formData.payment}
+    Agreement: ${formData.agreement}
+    Bank: ${formData.bank}
+  `;
 
+    // 2. Prepare the template parameters to match your EmailJS template keys
+    const templateParams = {
+      name: `${formData.firstName} ${formData.lastName}`,
+      time: new Date().toLocaleString(), // Generates a readable timestamp
+      message: consolidatedMessage,
+    };
     emailjs
-      .send(serviceID, templateID, formData, publicKey)
-      .then((response) => {
-        console.log("SUCCESS!", response.status, response.text);
-        alert("Email sent successfully!");
-      })
-      .catch((err) => {
-        console.error("FAILED...", err);
-        alert("Failed to send email. Please try again.");
-      });
+      .send(
+        "service_1tcr8vb", // Replace with your EmailJS service ID
+        "template_msmaeov", // Replace with your EmailJS template ID
+        templateParams,
+        "KUwVJtqidj73xojVd", // Replace with your EmailJS public key
+      )
+      .then(
+        () => {
+          toast.success("Form submitted", {
+            position: "top-center",
+          });
+          // Reset form
+          setFormData({
+            firstName: "",
+            lastName: "",
+            email: "",
+            phone: "",
+            street: "",
+            street2: "",
+            city: "",
+            state: "",
+            zip: "",
+            instagram: "",
+            tiktok: "",
+            payment: "",
+            agreement: "",
+            bank: "",
+          });
+        },
+        () => {
+          toast.error("Failed to send email. Please try again.", {
+            position: "top-center",
+          });
+        },
+      );
   };
 
   return (
     <div className="container">
-      <form onSubmit={handleSubmit}>
+      <ToastContainer />
+      <form ref={formRef} onSubmit={handleSubmit}>
         {/* NAME SECTION */}
         <div className="form-group">
           <label>Name</label>
