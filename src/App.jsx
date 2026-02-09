@@ -62,7 +62,7 @@ function App() {
           toast.success("Form submitted", {
             position: "top-center",
           });
-          // Reset form
+          // Reset forms
           setFormData({
             firstName: "",
             lastName: "",
@@ -93,6 +93,15 @@ function App() {
       <ToastContainer />
       <form ref={formRef} onSubmit={handleSubmit}>
         {/* NAME SECTION */}
+        <div>
+          <img src="/jewel-b.svg" alt="Jewelry Icon" width={80} height={80} />
+          <h1 style={{ textTransform: "uppercase", fontSize: "36px" }}>
+            Jewelry Form
+          </h1>
+          <div style={{ textTransform: "uppercase", fontSize: "16px", marginBottom: "20px" }}>
+            Goodheart Jewelry
+          </div>
+        </div>
         <div className="form-group">
           <label>Name</label>
           <div className="row">
